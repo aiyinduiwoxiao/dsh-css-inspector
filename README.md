@@ -1,5 +1,11 @@
 # DSH CSS Inspector
 
+作者：刘俊彦（字镇朴）  
+版权所有 (C) 2026 刘俊彦（字镇朴）  
+许可：GNU Affero General Public License v3.0 或更高版本（AGPL-3.0-or-later），完整条款见 [LICENSE](LICENSE)。
+
+仓库：<https://github.com/aiyinduiwoxiao/dsh-css-inspector>
+
 DSH Web 的官方 CSS 可视化编辑原型。当前是单文件 userscript / 可注入脚本，优先服务本机 `dsh web`。
 
 ## 当前能力

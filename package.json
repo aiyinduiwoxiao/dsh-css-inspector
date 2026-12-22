@@ -2,7 +2,17 @@
   "name": "dsh-css-inspector",
   "version": "0.22.0",
   "private": true,
+  "author": "刘俊彦（字镇朴）",
+  "license": "AGPL-3.0-or-later",
   "description": "DSH Web 官方 CSS 指针扫描 / Token 面板 / Stylus 导出原型",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aiyinduiwoxiao/dsh-css-inspector.git"
+  },
+  "homepage": "https://github.com/aiyinduiwoxiao/dsh-css-inspector",
+  "bugs": {
+    "url": "https://github.com/aiyinduiwoxiao/dsh-css-inspector/issues"
+  },
   "scripts": {
     "check": "node --check dsh-css-inspector.user.js",
     "fixture": "python3 -m http.server 8765"
