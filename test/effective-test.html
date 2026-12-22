@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSH CSS Inspector fixture</title>
+<style data-plugin-css="@deepseek-ai/dsh-client-ui-theme/base.css" data-plugin="@deepseek-ai/dsh-client-ui-theme">
+:root {
+  --dsw-font-family: system-ui, sans-serif;
+  --dsw-radius-md: 12px;
+  --dsw-radius-lg: 16px;
+}
+body {
+  --dsw-alias-bg-base: #ffffff;
+  --dsw-alias-bg-layer-1: #f7f8fa;
+  --dsw-alias-label-primary: #111827;
+  --dsw-alias-label-secondary: #6b7280;
+  --dsw-alias-brand-primary: #4176e6;
+}
+body[data-ds-dark-theme] {
+  --dsw-alias-bg-base: #0f1115;
+  --dsw-alias-bg-layer-1: #1b1b1c;
+  --dsw-alias-label-primary: #f5f5f5;
+  --dsw-alias-label-secondary: #9ca3af;
+  --dsw-alias-brand-primary: #7aaaff;
+}
+</style>
+<style data-plugin-css="@deepseek-ai/dsh-client-ui-primitives/Button.module.css" data-plugin="@deepseek-ai/dsh-client-ui-primitives">
+.btn {
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-brand-primary);
+  border: 0;
+  border-radius: var(--dsw-radius-md);
+  padding: 10px 14px;
+  font: inherit;
+}
+.card {
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-bg-layer-1);
+  border: 1px solid var(--dsw-alias-label-secondary);
+  border-radius: var(--dsw-radius-lg);
+  padding: 16px;
+  margin: 12px 0;
+}
+</style>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+</style>
+</head>
+<body>
+  <h1>Fixture</h1>
+  <button class="btn">按钮</button>
+  <div class="card">卡片 <a href="#">链接</a></div>
+  <script src="../dsh-css-inspector.user.js"></script>
+
+<script>
+(function () {
+  var out = [];
+  try {
+    var override = document.createElement('style');
+    override.dataset.pluginCss = '@deepseek-ai/test/Override.css';
+    override.dataset.plugin = '@deepseek-ai/test';
+    override.textContent = '.card { color: var(--dsw-alias-brand-primary); }';
+    document.head.appendChild(override);
+    var api = window.__DSH_CSS_INSPECTOR__;
+    api.refresh();
+    api.select('.card');
+    var sr = document.getElementById('dsh-css-inspector-host').shadowRoot;
+    out.push('allCount=' + api.state.selectedTokensAll.length);
+    out.push('effectiveCount=' + api.state.selectedTokensEffective.length);
+    out.push('effective=' + JSON.stringify(api.state.selectedTokensEffective));
+    var eff = sr.querySelector('[data-ref-mode="effective"]');
+    if (eff) eff.click();
+    out.push('afterSwitchCount=' + api.state.selectedTokens.length);
+    out.push('banner=' + (sr.querySelector('.ve-lock-banner') || {}).textContent);
+    out.push('lockedRows=' + sr.querySelectorAll('.ve-token.is-locked').length);
+  } catch (e) {
+    out.push('ERROR ' + e.message + '\n' + e.stack);
+  }
+  var pre = document.createElement('pre');
+  pre.id = 'test-result';
+  pre.style.cssText = 'position:fixed;left:0;bottom:0;z-index:2147483647;background:#fff;color:#000;padding:8px;font:16px monospace;white-space:pre-wrap;max-width:1360px';
+  pre.textContent = out.join('\n');
+  document.body.appendChild(pre);
+})();
+</script>
+
+</body>
+</html>

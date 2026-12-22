@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSH CSS Inspector fixture</title>
+<style data-plugin-css="@deepseek-ai/dsh-client-ui-theme/base.css" data-plugin="@deepseek-ai/dsh-client-ui-theme">
+:root {
+  --dsw-font-family: system-ui, sans-serif;
+  --dsw-radius-md: 12px;
+  --dsw-radius-lg: 16px;
+}
+body {
+  --dsw-alias-bg-base: #ffffff;
+  --dsw-alias-bg-layer-1: #f7f8fa;
+  --dsw-alias-label-primary: #111827;
+  --dsw-alias-label-secondary: #6b7280;
+  --dsw-alias-brand-primary: #4176e6;
+}
+body[data-ds-dark-theme] {
+  --dsw-alias-bg-base: #0f1115;
+  --dsw-alias-bg-layer-1: #1b1b1c;
+  --dsw-alias-label-primary: #f5f5f5;
+  --dsw-alias-label-secondary: #9ca3af;
+  --dsw-alias-brand-primary: #7aaaff;
+}
+</style>
+<style data-plugin-css="@deepseek-ai/dsh-client-ui-primitives/Button.module.css" data-plugin="@deepseek-ai/dsh-client-ui-primitives">
+.btn {
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-brand-primary);
+  border: 0;
+  border-radius: var(--dsw-radius-md);
+  padding: 10px 14px;
+  font: inherit;
+}
+.card {
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-bg-layer-1);
+  border: 1px solid var(--dsw-alias-label-secondary);
+  border-radius: var(--dsw-radius-lg);
+  padding: 16px;
+  margin: 12px 0;
+}
+</style>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+</style>
+</head>
+<body>
+  <h1>Fixture</h1>
+  <button class="btn">按钮</button>
+  <div class="card">卡片 <a href="#">链接</a></div>
+  <script src="../dsh-css-inspector.user.js"></script>
+
+<script>
+(function () {
+  var out = [];
+  function check(name, condition) {
+    out.push((condition ? 'PASS ' : 'FAIL ') + name);
+  }
+  try {
+    window.prompt = function () { return 'Verify Default Config'; };
+    window.confirm = function () { return true; };
+    var api = window.__DSH_CSS_INSPECTOR__;
+    api.refresh();
+    var host = document.getElementById('dsh-css-inspector-host');
+    host.style.zIndex = '1';
+    var sr = host.shadowRoot;
+
+    var button = sr.querySelector('[data-action="set-default-config"]');
+    check('default-config-button-exists', !!button);
+    check('config-select-exists', !!sr.querySelector('[data-role="config-select"]'));
+
+    var input = sr.querySelector('.ve-input[data-token="--dsw-radius-md"][data-mode="light"]');
+    input.focus();
+    input.dispatchEvent(new FocusEvent('focusin', { bubbles: true, composed: true }));
+    input.value = '77px';
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    check('override-created', api.state.overrides.length === 1 && api.state.overrides[0].light === '77px');
+
+    api.saveConfig();
+    var configId = api.state.activeConfigId;
+    check('config-saved', api.state.configs.length === 1 && !!configId);
+
+    button.click();
+    check('default-config-set', api.state.defaultConfigId === configId);
+
+    var option = Array.prototype.find.call(
+      sr.querySelectorAll('[data-role="config-select"] option'),
+      function (item) { return item.value === configId; }
+    );
+    check('default-star-marker', !!option && option.textContent.indexOf('★') !== -1);
+    check('default-button-label', button.textContent === '取消默认');
+
+    sr.querySelector('[data-action="clear"]').click();
+    check('overrides-cleared', api.state.overrides.length === 0);
+
+    api.applyDefaultConfig();
+    check('default-auto-apply', api.state.overrides.length === 1 && api.state.overrides[0].light === '77px');
+
+    button.click();
+    check('default-config-cancelled', api.state.defaultConfigId === '');
+  } catch (error) {
+    out.push('FAIL exception: ' + error.message);
+  }
+
+  var pre = document.createElement('pre');
+  pre.id = 'verify-result';
+  pre.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483647;background:#fff;color:#000;padding:10px;font:18px monospace;white-space:pre-wrap;max-width:1360px';
+  pre.textContent = out.join('\n');
+  document.body.appendChild(pre);
+})();
+</script>
+
+</body>
+</html>

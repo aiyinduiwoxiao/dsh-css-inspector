@@ -1,0 +1,10 @@
+{
+  "name": "dsh-css-inspector",
+  "version": "0.22.0",
+  "private": true,
+  "description": "DSH Web 官方 CSS 指针扫描 / Token 面板 / Stylus 导出原型",
+  "scripts": {
+    "check": "node --check dsh-css-inspector.user.js",
+    "fixture": "python3 -m http.server 8765"
+  }
+}
