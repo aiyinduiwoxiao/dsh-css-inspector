@@ -122,3 +122,5 @@ fixture 里有假的 `@deepseek-ai/*` CSS，用于不启动 DSH 时验证扫描�
 5. 颜色标记聚合。
 6. 折叠分区与悬停展开延时。
 7. 分割皮肤 / 分屏滚动条问题。
+
+<a href="https://github.com/deepseek-ai/deepseek-harness"><img src="assets/dsh-badge.png" alt="powered by dsh" width="121" height="20"></a>
