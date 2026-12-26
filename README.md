@@ -8,6 +8,10 @@
 
 DSH Web 的官方 CSS 可视化编辑原型。当前是单文件 userscript / 可注入脚本，优先服务本机 `dsh web`。
 
+## 相关项目
+
+- [DSH Typography](https://gitee.com/ljyzp/dsh-typography)（[GitHub](https://github.com/aiyinduiwoxiao/dsh-typography)）：从本项目「配置 1 / 极密」预设拆出的轻量排版版，只改字号、行高和段落 / 标题 / 代码块间距，不做颜色、Token 扫描、取色器、主题面板等；提供 DSH 插件、用户脚本和纯 CSS 三种形式。默认把代码块字号统一为正文字号，并收紧行高和间距，让对话文字更紧凑。两者互不读取配置，同时启用时不要同时修改同一批排版规则。
+
 ## 当前能力
 
 - `Ctrl+Shift+C` 开关扫描模式
